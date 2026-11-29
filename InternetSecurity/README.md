@@ -59,3 +59,6 @@
   12. Packet Spoofing
     - Spoofing packet using raw socket
     - Constructing Raw packets
+  13. Packet Spoofing Using Scapy
+    - Constructing Packets
+    - Layer Stacking
