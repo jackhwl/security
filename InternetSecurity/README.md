@@ -62,3 +62,6 @@
   13. Packet Spoofing Using Scapy
     - Constructing Packets
     - Layer Stacking
+  14. Scapy v.s. C
+    - Hybrid Approach: Python + C
+    - speed: scapy vs c =  1: 1000
