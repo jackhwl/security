@@ -65,3 +65,6 @@
   14. Scapy v.s. C
     - Hybrid Approach: Python + C
     - speed: scapy vs c =  1: 1000
+  15. Byte Order
+    - Network Order
+    - htons, 
