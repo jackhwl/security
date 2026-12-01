@@ -69,3 +69,10 @@
     - Network Order
     - htons, 
   16. Summary and Lab Exercise
+  17. Lab Exercise 
+    - [Sniffing & Spoofing](https://seedsecuritylabs.org/Labs_20.04/Networking/Sniffing_Spoofing/)
+    - hostname -I
+    - docker compose up -d
+    - docker ps
+    - ssh seed
+    - ![lab network](./labnetwork.svg)
