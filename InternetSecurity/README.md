@@ -73,6 +73,11 @@
     - [Sniffing & Spoofing](https://seedsecuritylabs.org/Labs_20.04/Networking/Sniffing_Spoofing/)
     - hostname -I
     - docker compose up -d
+    - docker compose down
     - docker ps
+    - docker exec -it ab /bin/bash
+    - docker exec -it hostA-10.9.0.5 /bin/bash
+    - tcpdump -i eth0 -n
     - ssh seed
     - ![lab network](./labnetwork.svg)
+    - tcpdump -i eth0 -n
