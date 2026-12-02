@@ -81,3 +81,13 @@
     - ssh seed
     - ![lab network](./labnetwork.svg)
     - tcpdump -i eth0 -n
+    - network interface name: is the concatenation of br- and the ID of the network created by Docker.
+    - seed@VM:~/Labsetup-arm$ ifconfig
+        br-6e1911b114fc: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+                inet 10.9.0.1  netmask 255.255.255.0  broadcast 10.9.0.255
+                inet6 fe80::201c:6ff:fee1:6c9f  prefixlen 64  scopeid 0x20<link>
+                ether 22:1c:06:e1:6c:9f  txqueuelen 0  (Ethernet)
+                RX packets 0  bytes 0 (0.0 B)
+                RX errors 0  dropped 0  overruns 0  frame 0
+                TX packets 0  bytes 0 (0.0 B)
+                TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
