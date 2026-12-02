@@ -91,3 +91,5 @@
                 RX errors 0  dropped 0  overruns 0  frame 0
                 TX packets 0  bytes 0 (0.0 B)
                 TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+    - Detaching the VM from A Network: ip route
+      - sudo ip addr flush br-<nnn>
