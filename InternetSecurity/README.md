@@ -103,3 +103,74 @@
         - docker compose up -d
         - docker ps
         - docker network ls
+        - chmod a+x sniff1.1.py
+        - sudo ./sniff1.1.py 
+        - >>> from scapy.all import *
+        - >>> a = IP()
+        - >>> a.dst = '10.9.0.1'
+        - >>> b = ICMP()
+        - >>> p = a/b
+        - >>> send(p)
+
+        - Sent 1 packets.
+        - >>> 
+        '''
+          ###[ Ethernet ]###
+            dst       = 3a:fe:2e:8d:57:8e
+            src       = b2:b3:3a:2d:c4:9a
+            type      = IPv4
+          ###[ IP ]###
+              version   = 4
+              ihl       = 5
+              tos       = 0x0
+              len       = 84
+              id        = 2971
+              flags     = DF
+              frag      = 0
+              ttl       = 64
+              proto     = icmp
+              chksum    = 0x1af7
+              src       = 10.9.0.5
+              dst       = 10.9.0.1
+              \options   \
+          ###[ ICMP ]###
+                  type      = echo-request
+                  code      = 0
+                  chksum    = 0xf61c
+                  id        = 0xffcd
+                  seq       = 0x1
+                  unused    = b''
+          ###[ Raw ]###
+                    load      = b'S\x19\x12k\x00\x00\x00\x00\xd4\xbc\t\x00\x00\x00\x00\x00\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"#$%&\'()*+,-./01234567'
+
+          --------------------------------
+          ###[ Ethernet ]###
+            dst       = b2:b3:3a:2d:c4:9a
+            src       = 3a:fe:2e:8d:57:8e
+            type      = IPv4
+          ###[ IP ]###
+              version   = 4
+              ihl       = 5
+              tos       = 0x0
+              len       = 84
+              id        = 3873
+              flags     = 
+              frag      = 0
+              ttl       = 64
+              proto     = icmp
+              chksum    = 0x5771
+              src       = 10.9.0.1
+              dst       = 10.9.0.5
+              \options   \
+          ###[ ICMP ]###
+                  type      = echo-reply
+                  code      = 0
+                  chksum    = 0xfe1c
+                  id        = 0xffcd
+                  seq       = 0x1
+                  unused    = b''
+          ###[ Raw ]###
+                    load      = b'S\x19\x12k\x00\x00\x00\x00\xd4\xbc\t\x00\x00\x00\x00\x00\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"#$%&\'()*+,-./01234567'
+
+          --------------------------------
+        '''
