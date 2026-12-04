@@ -174,3 +174,8 @@
 
           --------------------------------
         '''
+        - Task 1.3: Traceroute
+           - sniff1.3.py
+          '''
+          With Scapy's default IP()/ICMP() probe (ID 0, no payload), intermediate routers returned time-exceeded messages, but no echo reply from 8.8.8.8 was received. Setting either a non-zero ICMP ID or adding a 56-byte payload allowed the traceroute to finish at hop 11. This suggests something along the path or in the network setup handles bare echo packets differently, although these tests do not identify where.
+          '''
