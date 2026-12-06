@@ -180,3 +180,65 @@
           With Scapy's default IP()/ICMP() probe (ID 0, no payload), intermediate routers returned time-exceeded messages, but no echo reply from 8.8.8.8 was received. Setting either a non-zero ICMP ID or adding a 56-byte payload allowed the traceroute to finish at hop 11. This suggests something along the path or in the network setup handles bare echo packets differently, although these tests do not identify where.
           '''
         - Task 1.4: Sniffing and-then Spoofing
+           - from host A: 10.9.0.5
+            '''
+              root@ab40441ba737:/# ping -c 4 1.2.3.4
+              PING 1.2.3.4 (1.2.3.4) 56(84) bytes of data.
+              64 bytes from 1.2.3.4: icmp_seq=1 ttl=64 time=20.1 ms
+              From 142.124.38.84 icmp_seq=1 Destination Net Unreachable
+              64 bytes from 1.2.3.4: icmp_seq=2 ttl=64 time=6.16 ms
+              From 142.124.38.84 icmp_seq=2 Destination Net Unreachable
+
+              --- 1.2.3.4 ping statistics ---
+              2 packets transmitted, 2 received, +2 errors, 0% packet loss, time 1002ms
+              rtt min/avg/max/mdev = 6.160/13.131/20.103/6.971 ms
+              root@ab40441ba737:/# ping -c 4 10.9.0.99
+              PING 10.9.0.99 (10.9.0.99) 56(84) bytes of data.
+              From 10.9.0.5 icmp_seq=1 Destination Host Unreachable
+              From 10.9.0.5 icmp_seq=2 Destination Host Unreachable
+              From 10.9.0.5 icmp_seq=3 Destination Host Unreachable
+              From 10.9.0.5 icmp_seq=4 Destination Host Unreachable
+
+              --- 10.9.0.99 ping statistics ---
+              4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3088ms
+              pipe 4
+              root@ab40441ba737:/# ping -c 4 8.8.8.8  
+              PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+              64 bytes from 8.8.8.8: icmp_seq=1 ttl=113 time=12.7 ms
+              64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=16.6 ms (DUP!)
+              64 bytes from 8.8.8.8: icmp_seq=2 ttl=64 time=6.54 ms
+              64 bytes from 8.8.8.8: icmp_seq=2 ttl=113 time=12.1 ms (DUP!)
+              64 bytes from 8.8.8.8: icmp_seq=3 ttl=64 time=6.15 ms
+              64 bytes from 8.8.8.8: icmp_seq=3 ttl=113 time=7.53 ms (DUP!)
+              64 bytes from 8.8.8.8: icmp_seq=4 ttl=64 time=6.85 ms
+
+              --- 8.8.8.8 ping statistics ---
+              4 packets transmitted, 4 received, +3 duplicates, 0% packet loss, time 3010ms
+              rtt min/avg/max/mdev = 6.148/9.798/16.641/3.755 ms
+              root@ab40441ba737:/# 
+
+            '''
+          - from VM
+            '''
+            seed@VM:~/Labsetup-arm$ sudo python3 sniff1.4.py
+            [sudo: authenticate] Password:     
+            Request: 10.9.0.5 -> 1.2.3.4
+            Reply:   1.2.3.4 -> 10.9.0.5
+            --------------------------------
+            Request: 10.9.0.5 -> 1.2.3.4
+            Reply:   1.2.3.4 -> 10.9.0.5
+            --------------------------------
+            Request: 10.9.0.5 -> 8.8.8.8
+            Reply:   8.8.8.8 -> 10.9.0.5
+            --------------------------------
+            Request: 10.9.0.5 -> 8.8.8.8
+            Reply:   8.8.8.8 -> 10.9.0.5
+            --------------------------------
+            Request: 10.9.0.5 -> 8.8.8.8
+            Reply:   8.8.8.8 -> 10.9.0.5
+            --------------------------------
+            Request: 10.9.0.5 -> 8.8.8.8
+            Reply:   8.8.8.8 -> 10.9.0.5
+            --------------------------------
+
+            '''
