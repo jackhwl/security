@@ -175,12 +175,12 @@
           --------------------------------
         '''
         - Task 1.3: Traceroute
-           - sniff1.3.py
-          '''
-          With Scapy's default IP()/ICMP() probe (ID 0, no payload), intermediate routers returned time-exceeded messages, but no echo reply from 8.8.8.8 was received. Setting either a non-zero ICMP ID or adding a 56-byte payload allowed the traceroute to finish at hop 11. This suggests something along the path or in the network setup handles bare echo packets differently, although these tests do not identify where.
-          '''
+          - sniff1.3.py
+              '''
+              With Scapy's default IP()/ICMP() probe (ID 0, no payload), intermediate routers returned time-exceeded messages, but no echo reply from 8.8.8.8 was received. Setting either a non-zero ICMP ID or adding a 56-byte payload allowed the traceroute to finish at hop 11. This suggests something along the path or in the network setup handles bare echo packets differently, although these tests do not identify where.
+              '''
         - Task 1.4: Sniffing and-then Spoofing
-           - from host A: 10.9.0.5
+          - from host A: 10.9.0.5
             '''
               root@ab40441ba737:/# ping -c 4 1.2.3.4
               PING 1.2.3.4 (1.2.3.4) 56(84) bytes of data.
@@ -216,29 +216,34 @@
               4 packets transmitted, 4 received, +3 duplicates, 0% packet loss, time 3010ms
               rtt min/avg/max/mdev = 6.148/9.798/16.641/3.755 ms
               root@ab40441ba737:/# 
-
             '''
           - from VM
-            '''
-            seed@VM:~/Labsetup-arm$ sudo python3 sniff1.4.py
-            [sudo: authenticate] Password:     
-            Request: 10.9.0.5 -> 1.2.3.4
-            Reply:   1.2.3.4 -> 10.9.0.5
-            --------------------------------
-            Request: 10.9.0.5 -> 1.2.3.4
-            Reply:   1.2.3.4 -> 10.9.0.5
-            --------------------------------
-            Request: 10.9.0.5 -> 8.8.8.8
-            Reply:   8.8.8.8 -> 10.9.0.5
-            --------------------------------
-            Request: 10.9.0.5 -> 8.8.8.8
-            Reply:   8.8.8.8 -> 10.9.0.5
-            --------------------------------
-            Request: 10.9.0.5 -> 8.8.8.8
-            Reply:   8.8.8.8 -> 10.9.0.5
-            --------------------------------
-            Request: 10.9.0.5 -> 8.8.8.8
-            Reply:   8.8.8.8 -> 10.9.0.5
-            --------------------------------
+              '''
+                seed@VM:~/Labsetup-arm$ sudo python3 sniff1.4.py
+                [sudo: authenticate] Password:     
+                Request: 10.9.0.5 -> 1.2.3.4
+                Reply:   1.2.3.4 -> 10.9.0.5
+                --------------------------------
+                Request: 10.9.0.5 -> 1.2.3.4
+                Reply:   1.2.3.4 -> 10.9.0.5
+                --------------------------------
+                Request: 10.9.0.5 -> 8.8.8.8
+                Reply:   8.8.8.8 -> 10.9.0.5
+                --------------------------------
+                Request: 10.9.0.5 -> 8.8.8.8
+                Reply:   8.8.8.8 -> 10.9.0.5
+                --------------------------------
+                Request: 10.9.0.5 -> 8.8.8.8
+                Reply:   8.8.8.8 -> 10.9.0.5
+                --------------------------------
+                Request: 10.9.0.5 -> 8.8.8.8
+                Reply:   8.8.8.8 -> 10.9.0.5
+                --------------------------------
 
-            '''
+              '''
+        - ICMP Type	含义
+          - 0	Echo Reply
+          - 3	Destination Unreachable
+          - 5	Redirect
+          - 8	Echo Request
+          - 11	Time Exceeded
