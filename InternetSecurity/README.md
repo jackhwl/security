@@ -251,3 +251,26 @@
         - Task 2.1: Writing Packet Sniffing Program
         - [Programming with pcap](https://www.tcpdump.org/pcap.html)
           - Getting Started: The format of a pcap application
+          - Setting the device
+          - Opening the device for sniffing
+
+            ```
+            pcap_t *pcap_open_live(char *device, int snaplen, int promisc, int to_ms, char *ebuf)
+
+            #include <pcap.h>
+            ...
+            pcap_t *handle;
+
+            handle = pcap_open_live(dev, BUFSIZ, 1, 1000, errbuf);
+            if (handle == NULL) {
+              fprintf(stderr, "Couldn't open device %s: %s\n", dev, errbuf);
+              return(2);
+            }
+            ```
+          - promiscuous vs. non-promiscuous sniffing
+          ```
+          if (pcap_datalink(handle) != DLT_EN10MB) {
+            fprintf(stderr, "Device %s doesn't provide Ethernet headers - not supported\n", dev);
+            return(2);
+          }
+          ```
