@@ -247,3 +247,7 @@
           - 5	Redirect
           - 8	Echo Request
           - 11	Time Exceeded
+      - Lab Task Set 2: Writing Programs to Sniff and Spoof Packets
+        - Task 2.1: Writing Packet Sniffing Program
+        - [Programming with pcap](https://www.tcpdump.org/pcap.html)
+          - Getting Started: The format of a pcap application
