@@ -268,9 +268,10 @@
             }
             ```
           - promiscuous vs. non-promiscuous sniffing
-          ```
-          if (pcap_datalink(handle) != DLT_EN10MB) {
-            fprintf(stderr, "Device %s doesn't provide Ethernet headers - not supported\n", dev);
-            return(2);
-          }
-          ```
+            ```
+            if (pcap_datalink(handle) != DLT_EN10MB) {
+              fprintf(stderr, "Device %s doesn't provide Ethernet headers - not supported\n", dev);
+              return(2);
+            }
+            ```
+          - Filtering traffic
