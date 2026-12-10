@@ -361,3 +361,6 @@
                 return(0);
               }
             ```            
+            ```
+              int pcap_loop(pcap_t *p, int cnt, pcap_handler callback, u_char *user)
+            ```
