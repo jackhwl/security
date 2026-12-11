@@ -364,3 +364,13 @@
             ```
               int pcap_loop(pcap_t *p, int cnt, pcap_handler callback, u_char *user)
             ```
+            
+            |Variable|Location (in bytes)|
+            |-|-|
+            |sniff_ethernet|X|
+            |sniff_ip|X+SIZE_ETHERNET|
+            |sniff_tcp|X+SIZE_ETHERNET+{IP header length}|
+            |payload|X+SIZE_ETHERNET+{IP header length}+{TCP header length}|
+          - install libpcap dev
+            - sudo apt update
+            - sudo apt install -y gcc libpcap-dev
