@@ -3,9 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void got_packet(u_char *args,
-                const struct pcap_pkthdr *header,
-                const u_char *packet)
+void got_packet(u_char *args, const struct pcap_pkthdr *header, const u_char *packet)
 {
     printf("Got a packet\n");
 }
@@ -19,10 +17,7 @@ int main()
     bpf_u_int32 net = PCAP_NETMASK_UNKNOWN;
 
     // Step 1: Open live pcap session
-    handle = pcap_open_live(
-        "br-6e1911b114fc",
-        BUFSIZ, 1, 1000, errbuf
-    );
+    handle = pcap_open_live("br-6e1911b114fc", BUFSIZ, 1, 1000, errbuf);
 
     if (handle == NULL) {
         fprintf(stderr, "%s\n", errbuf);
