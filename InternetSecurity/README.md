@@ -377,3 +377,4 @@
           - add project to orca
           - add two projects minute book and payroll ot orca
           - created two bots for above two projects
+          - testing worker with bot
