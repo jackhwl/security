@@ -381,3 +381,4 @@
           - use orca to call comfyui from iphone
           - create comfyui operator bot dedicate for image2image job
           - create pikachu bot to handle local private file 
+          - working on VoxCPM integration with iphone
