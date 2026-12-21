@@ -383,3 +383,4 @@
           - create pikachu bot to handle local private file 
           - working on VoxCPM integration with iphone
           - fix pi model list exclude openai model
+          - voxCPM added emotion control, cfg=3.0
