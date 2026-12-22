@@ -385,3 +385,4 @@
           - fix pi model list exclude openai model
           - voxCPM added emotion control, cfg=3.0
           - review first year T2
+          - finialize benchmark workflow, review and update 8 bots soul and memorry
