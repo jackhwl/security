@@ -387,3 +387,4 @@
           - review first year T2
           - finialize benchmark workflow, review and update 8 bots soul and memorry
           - fix comfyui bot alter input image path issue
+          - add a browser Operator bot using ego lite browser
