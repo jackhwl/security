@@ -391,3 +391,5 @@
           - add cua-driver call system app like caculator
           - add poteto bot to keep you ahead on AI
           - add Language tutor for doulingo
+          - doulingo words rating done
+          
