@@ -390,3 +390,4 @@
           - add a browser Operator bot using ego lite browser
           - add cua-driver call system app like caculator
           - add poteto bot to keep you ahead on AI
+          - add Language tutor for doulingo
