@@ -392,4 +392,5 @@
           - add poteto bot to keep you ahead on AI
           - add Language tutor for doulingo
           - doulingo words rating done
+          - re-org bank statement and credit card statement 
           
