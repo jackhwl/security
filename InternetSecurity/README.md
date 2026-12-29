@@ -393,4 +393,5 @@
           - add Language tutor for doulingo
           - doulingo words rating done
           - re-org bank statement and credit card statement 
+          - start to design local accounting system
           
