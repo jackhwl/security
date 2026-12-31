@@ -395,4 +395,5 @@
           - re-org bank statement and credit card statement 
           - start to design local accounting system
           - prepare reduce payroll and secretary's soul and memorry
+          - initial corperate folder and files created
           
